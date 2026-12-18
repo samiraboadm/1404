@@ -1,0 +1,390 @@
+
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>سمير جيم ستور Samir Game Store (S G S )01144886660</title>
+
+<style>
+  * {
+    -webkit-box-sizing: border-box;
+    box-sizing: border-box;
+  }
+
+  html, body {
+    margin: 0;
+    height: 100%;
+    color: #ffffff;
+    font: 18px/1.55 Arial, sans-serif;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+
+  body {
+    background-color: #050505;
+    background-image:
+      -webkit-linear-gradient(
+        rgba(0,0,0,0.28),
+        rgba(0,0,0,0.48)
+      ),
+      url("hero.webp");
+    background-image:
+      linear-gradient(
+        rgba(0,0,0,0.28),
+        rgba(0,0,0,0.48)
+      ),
+      url("hero.webp");
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-attachment: fixed;
+  }
+
+  #state, #out {
+    display: none !important;
+  }
+
+  main {
+    min-height: 100%;
+    display: -webkit-box;
+    display: -webkit-flex;
+    display: flex;
+
+    -webkit-box-orient: vertical;
+    -webkit-flex-direction: column;
+    flex-direction: column;
+
+    -webkit-box-pack: center;
+    -webkit-justify-content: center;
+    justify-content: center;
+
+    -webkit-box-align: center;
+    -webkit-align-items: center;
+    align-items: center;
+
+    padding: 20px;
+    text-align: center;
+  }
+
+  h1 {
+    margin: 0;
+    padding: 10px 24px;
+    font-size: 34px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    color: #ffd76b;
+    background: rgba(0,0,0,0.68);
+    border: 1px solid rgba(255,195,55,0.65);
+    border-radius: 12px;
+    text-shadow: 0 2px 8px #000000;
+  }
+
+  .subtitle {
+    margin-top: 12px;
+    color: #ffe3a0;
+    font-size: 14px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    text-shadow: 0 2px 6px #000000;
+  }
+
+  #gobtn {
+    margin-top: 30px;
+    width: 70vw;
+    max-width: 420px;
+    padding: 28px 12px;
+    border: 2px solid #d5a536;
+    border-radius: 14px;
+    background: rgba(0,0,0,0.82);
+    color: #ffd76b;
+    font-size: 42px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    text-shadow: 0 2px 5px #000000;
+    -webkit-appearance: none;
+    appearance: none;
+    cursor: pointer;
+  }
+
+  #gobtn:focus {
+    outline: 3px solid #ffd76b;
+  }
+
+  #gobtn[disabled] {
+    color: #d3ba83;
+    border-color: #80652b;
+    opacity: 0.85;
+    cursor: default;
+  }
+
+  #gobtn.done {
+    color: #62e28e;
+    border-color: #2f8151;
+  }
+
+  #gobtn.bad {
+    color: #ff756d;
+    border-color: #7a3834;
+  }
+
+  #rail {
+    width: 70vw;
+    max-width: 420px;
+    height: 6px;
+    margin-top: 22px;
+    background: rgba(0,0,0,0.8);
+    border: 1px solid #80652b;
+    border-radius: 3px;
+    overflow: hidden;
+  }
+
+  #fill {
+    height: 100%;
+    width: 0;
+    background: #ffd76b;
+    -webkit-transition: width .3s;
+    transition: width .3s;
+  }
+
+  #fill.done {
+    background: #62e28e;
+  }
+
+  #fill.bad {
+    background: #ff756d;
+  }
+
+  #gostat {
+    margin-top: 14px;
+    min-height: 22px;
+    max-width: 90vw;
+    padding: 5px 12px;
+    color: #ffe3a0;
+    background: rgba(0,0,0,0.58);
+    border-radius: 6px;
+    font: 13px/1.5 Consolas, monospace;
+    direction: ltr;
+    text-align: center;
+    overflow-wrap: break-word;
+  }
+
+  #gostat.ok {
+    color: #62e28e;
+  }
+
+  #gostat.bad {
+    color: #ff756d;
+  }
+
+  @media (max-width: 600px) {
+    h1 {
+      font-size: 26px;
+    }
+
+    #gobtn {
+      width: 85vw;
+      font-size: 34px;
+    }
+
+    #rail {
+      width: 85vw;
+    }
+  }
+</style>
+</head>
+
+<body>
+
+<div id="state"></div>
+<div id="out"></div>
+
+<main>
+  <h1>PS4 FW 14.04</h1>
+  <div class="subtitle">سمير جيم ستور Samir Game Store (S G S )01144886660- TEST VERSION</div>
+
+  <button id="gobtn" disabled>WAIT- الانتظار </button>
+
+  <div id="rail">
+    <div id="fill"></div>
+  </div>
+
+  <div id="gostat"></div>
+</main>
+
+<script>
+/*
+  Original FW 14.04 bootstrap.
+  Settings are kept unchanged.
+*/
+(function(){
+  var Q = "h1=1&repl=1&verbose=1&slots=5000000&primattempts=3";
+  var BARE = location.pathname;
+
+  function set(q){
+    try {
+      history.replaceState(
+        null,
+        "",
+        q ? (BARE + "?" + q) : BARE
+      );
+    } catch(e) {}
+  }
+
+  if(location.search.indexOf("slots=")<0) {
+    set(Q);
+  }
+
+  window.__cleanBar = function(){
+    set("");
+  };
+})();
+</script>
+
+<script>
+(function(){
+  var b = document.getElementById("gobtn"),
+      s = document.getElementById("gostat"),
+      f = document.getElementById("fill"),
+      armed = false,
+      pressed = false;
+
+  function get(u,cb){
+    var x = new XMLHttpRequest();
+
+    x.open(
+      "GET",
+      u + (u.indexOf("?")<0 ? "?" : "&") +
+      "_=" + (+new Date()),
+      true
+    );
+
+    x.onreadystatechange = function(){
+      if(x.readyState!==4) return;
+
+      var j = null;
+
+      try {
+        j = JSON.parse(x.responseText);
+      } catch(e) {}
+
+      cb(x.status,j);
+    };
+
+    try {
+      x.send(null);
+    } catch(e) {
+      cb(0,null);
+    }
+  }
+
+  var waited = 0;
+
+  var arm = setInterval(function(){
+    waited += 1000;
+
+    get("/jbstat",function(st,j){
+      if(j && j.page_alive && !armed && !pressed){
+        armed = true;
+        clearInterval(arm);
+
+        if(window.__cleanBar) {
+          window.__cleanBar();
+        }
+
+        b.disabled = false;
+        b.textContent = "JB";
+        s.textContent = "";
+
+        try {
+          b.focus();
+        } catch(e) {}
+      }
+    });
+
+    if(waited > 240000 && !armed){
+      clearInterval(arm);
+
+      b.className = "bad";
+      s.className = "bad";
+      s.textContent =
+        "primitive did not come up - cold boot and reload";
+    }
+  },1000);
+
+  b.onclick = function(){
+    if(b.disabled || pressed) return;
+
+    pressed = true;
+    b.disabled = true;
+    b.textContent = "RUN";
+
+    s.className = "";
+    s.textContent = "";
+
+    get("/jb",function(st,j){
+      if(!j || !j.ok){
+        b.className = "bad";
+        s.className = "bad";
+
+        s.textContent =
+          (j && j.why) || ("http " + st);
+
+        return;
+      }
+
+      var poll = setInterval(function(){
+        get("/jbstat",function(st2,k){
+          if(!k) return;
+
+          var tot = k.total || 7;
+
+          f.style.width =
+            Math.round((k.step || 0)/tot*100) + "%";
+
+          if(k.state === "running"){
+            b.textContent =
+              "RUN " + (k.step || 0) + "/" + tot;
+
+            s.textContent = k.phase || "";
+
+          } else if(k.state === "done"){
+            clearInterval(poll);
+
+            f.className = "done";
+            f.style.width = "100%";
+
+            b.className = "done";
+            b.textContent = "DONE";
+
+            s.className = "ok";
+            s.textContent = "";
+
+          } else if(k.state === "failed"){
+            clearInterval(poll);
+
+            f.className = "bad";
+            b.className = "bad";
+            b.textContent = "STOP";
+
+            s.className = "bad";
+            s.textContent = k.err || "stopped";
+          }
+        });
+      },1000);
+    });
+  };
+})();
+</script>
+
+<script>
+(function(){
+  var m = document.createElement("script");
+  m.type = "module";
+  m.src = "./chain_afunix.js?v=fw1404-jb2";
+  document.body.appendChild(m);
+})();
+</script>
+
+</body>
+</html>
